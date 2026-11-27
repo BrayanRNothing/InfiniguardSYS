@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { FileText } from 'lucide-react';
 import * as THREE from 'three';
 import CELLS from 'vanta/dist/vanta.cells.min.js';
 import Register from './Register';
@@ -103,7 +104,17 @@ const Login = () => {
   };
 
   return (
-    <div ref={vantaRef} className="flex min-h-screen items-center justify-center text-white px-4 sm:px-6 lg:px-8">
+    <div ref={vantaRef} className="relative flex min-h-screen items-center justify-center text-white px-4 sm:px-6 lg:px-8">
+
+      {/* Botón esquina: Cotización rápida */}
+      <button
+        type="button"
+        onClick={() => navigate('/cotizar')}
+        className="fixed top-5 right-5 z-20 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-sm font-semibold shadow-lg transition-all cursor-pointer"
+      >
+        <FileText className="w-4 h-4 text-blue-300" />
+        <span>Cotización rápida</span>
+      </button>
 
       {/* Tarjeta con efecto Glass */}
       <div className="z-10 w-full max-w-md bg-black/40 backdrop-blur-lg p-8 rounded-2xl border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)]">

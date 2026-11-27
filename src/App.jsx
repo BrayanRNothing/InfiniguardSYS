@@ -15,6 +15,7 @@ import SkeletonLoader from './components/ui/SkeletonLoader.jsx';
 import React, { Suspense, lazy } from 'react';
 const Login = lazy(() => import('./pages/auth/Login.jsx'));
 const Register = lazy(() => import('./pages/auth/Register.jsx'));
+const CotizarPublico = lazy(() => import('./pages/public/CotizarPublico.jsx'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard.jsx'));
 const Servicios = lazy(() => import('./pages/admin/Servicios.jsx'));
 const Cotizaciones = lazy(() => import('./pages/admin/Cotizaciones.jsx'));
@@ -105,6 +106,7 @@ function App() {
           {/* RUTA PÚBLICA (El Login es la raíz "/") */}
           <Route path="/" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/cotizar" element={<CotizarPublico />} />
 
           {/* --- RUTAS DE TUS 4 ROLES --- */}
           {/* Admin - Rutas Protegidas con Layout */}

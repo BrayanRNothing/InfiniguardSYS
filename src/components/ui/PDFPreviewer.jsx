@@ -1,6 +1,7 @@
 import React from 'react';
 
-const PDFPreviewer = ({ url, loading }) => {
+// fit: 'width' (default, se ajusta al ancho) | 'page' (muestra la página completa, menos zoom)
+const PDFPreviewer = ({ url, loading, fit = 'width' }) => {
     if (loading) {
         return (
             <div className="flex-1 overflow-hidden bg-slate-200/50 flex flex-col items-center justify-center p-8 animate-pulse">
@@ -24,13 +25,14 @@ const PDFPreviewer = ({ url, loading }) => {
         );
     }
 
-    return (
-        <div className="flex-1 flex flex-col overflow-hidden bg-slate-100/50 relative group">
+    const view = fit === 'page' ? 'Fit' : 'FitH';
+    const wrapperPadding = fit === 'page' ? 'p-4 lg:p-6' : '';
 
-            
-            <div className="flex-1 w-full h-full overflow-hidden flex">
-                <iframe 
-                    src={`${url}#toolbar=0&navpanes=0&scrollbar=1&view=FitH`} 
+    return (
+        <div className={`flex-1 flex flex-col overflow-hidden bg-slate-100/50 relative group ${wrapperPadding}`}>
+            <div className={`flex-1 w-full h-full overflow-hidden flex justify-center ${fit === 'page' ? 'rounded-xl shadow-xl ring-1 ring-slate-300/60 bg-white' : ''}`}>
+                <iframe
+                    src={`${url}#toolbar=0&navpanes=0&scrollbar=0&view=${view}`}
                     className="w-full h-full bg-white"
                     title="PDF Preview"
                 />
